@@ -1,0 +1,1591 @@
+<!DOCTYPE html>
+<html lang="en" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>1M Social — The Signal Network by 1M Enterprise Ltd.</title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Poppins', 'system-ui', 'sans-serif'],
+          },
+          colors: {
+            obsidian: '#050608',
+            surface: '#0d0f14',
+            elevated: '#111318',
+            hairline: 'rgba(255,255,255,0.08)',
+            muted: '#8a8f98',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    :root {
+      --bg: #050608;
+      --surface: #0d0f14;
+      --elevated: #111318;
+      --text: #ffffff;
+      --muted: #8a8f98;
+      --border: rgba(255, 255, 255, 0.08);
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background-color: var(--bg);
+      color: var(--text);
+      font-family: 'Poppins', system-ui, sans-serif;
+      overflow-x: hidden;
+      scroll-behavior: smooth;
+    }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: transparent;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: rgba(255, 255, 255, 0.28);
+    }
+
+    /* Hide scrollbars cleanly where needed */
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+
+    /* Glassmorphism */
+    .glass {
+      background: rgba(5, 6, 8, 0.78);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .glass-card {
+      background: rgba(13, 15, 20, 0.85);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+    }
+
+    /* Hairline Borders */
+    .border-hair {
+      border-color: rgba(255, 255, 255, 0.08);
+    }
+
+    /* Animated Story Ring (Monochrome Luxe) */
+    .story-ring {
+      background: linear-gradient(135deg, #ffffff 0%, #71767b 45%, #ffffff 100%);
+      background-size: 200% 200%;
+      animation: ringPulse 4s ease infinite;
+    }
+    .story-ring-seen {
+      background: rgba(255, 255, 255, 0.18);
+    }
+    @keyframes ringPulse {
+      0% { background-position: 0% 50%; }
+      50% { background-position: 100% 50%; }
+      100% { background-position: 0% 50%; }
+    }
+
+    /* Heart Burst Micro-Interaction */
+    @keyframes heartPop {
+      0% { transform: scale(1); }
+      30% { transform: scale(1.38); }
+      60% { transform: scale(0.92); }
+      100% { transform: scale(1); }
+    }
+    .animate-heart {
+      animation: heartPop 0.38s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    /* Smooth Fade/Slide Transitions */
+    @keyframes fadeSlideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .animate-in {
+      animation: fadeSlideUp 0.28s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes modalIn {
+      from { opacity: 0; transform: scale(0.96) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+    .animate-modal {
+      animation: modalIn 0.22s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    /* Shimmer Skeleton */
+    .shimmer {
+      background: linear-gradient(90deg, rgba(255,255,255,0.03) 25%, rgba(255,255,255,0.08) 50%, rgba(255,255,255,0.03) 75%);
+      background-size: 200% 100%;
+      animation: shimmerMove 1.4s infinite;
+    }
+    @keyframes shimmerMove {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Focus Mode (Zen) */
+    body.focus-mode .metric-count,
+    body.focus-mode #right-sidebar,
+    body.focus-mode .trending-strip {
+      opacity: 0 !important;
+      pointer-events: none !important;
+    }
+    body.focus-mode #right-sidebar {
+      display: none !important;
+    }
+    body.focus-mode #main-column {
+      max-width: 720px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body class="bg-obsidian text-white antialiased selection:bg-white selection:text-black">
+
+  <!-- App Shell -->
+  <div class="min-h-screen flex justify-center w-full max-w-[1440px] mx-auto relative">
+
+    <!-- ==================== LEFT NAVIGATION RAIL (Desktop/Tablet) ==================== -->
+    <aside class="hidden md:flex flex-col justify-between sticky top-0 h-screen w-[76px] xl:w-[260px] px-3 xl:px-5 py-6 border-r border-hair shrink-0 z-30">
+      <div class="space-y-6">
+        <!-- Brand Mark -->
+        <button onclick="switchView('home')" class="flex items-center gap-3 px-2 group focus:outline-none">
+          <div class="w-10 h-10 rounded-xl bg-white text-black flex items-center justify-center font-bold text-lg tracking-tighter shadow-[0_0_24px_rgba(255,255,255,0.18)] group-hover:scale-105 transition-transform">
+            1M
+          </div>
+          <div class="hidden xl:flex flex-col items-start leading-tight">
+            <span class="font-semibold text-[15px] tracking-tight text-white">1M Social</span>
+            <span class="text-[10px] uppercase tracking-[0.18em] text-muted">Enterprise</span>
+          </div>
+        </button>
+
+        <!-- Primary Navigation -->
+        <nav id="desktop-nav" class="flex flex-col gap-1.5">
+          <!-- Populated dynamically via JS -->
+        </nav>
+
+        <!-- Compose CTA -->
+        <button onclick="openComposerModal()" class="w-full py-3 rounded-full bg-white text-black font-semibold text-sm flex items-center justify-center gap-2 hover:bg-neutral-200 active:scale-[0.98] transition-all shadow-[0_0_30px_rgba(255,255,255,0.12)]">
+          <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 5v14M5 12h14"/></svg>
+          <span class="hidden xl:inline">Broadcast</span>
+        </button>
+      </div>
+
+      <!-- Bottom Controls: Focus Mode & Profile Switch -->
+      <div class="space-y-3">
+        <!-- Focus Mode Toggle -->
+        <button onclick="toggleFocusMode()" id="focus-btn" class="w-full flex items-center justify-center xl:justify-between px-3 py-2.5 rounded-xl bg-surface border border-hair hover:border-white/20 transition-all text-xs text-muted hover:text-white" title="Toggle Focus Mode (Hide counts & sidebar)">
+          <span class="flex items-center gap-2.5">
+            <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+            <span class="hidden xl:inline font-medium">Focus Mode</span>
+          </span>
+          <span id="focus-pill" class="hidden xl:inline-block text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-muted">OFF</span>
+        </button>
+
+        <!-- Current User Card -->
+        <button onclick="switchView('profile')" class="w-full flex items-center gap-3 p-2 rounded-2xl hover:bg-elevated transition-colors text-left">
+          <img id="nav-user-avatar" src="https://placehold.co/80x80/181a20/ffffff?text=1M" alt="Avatar" class="w-10 h-10 rounded-full object-cover border border-white/15 shrink-0" />
+          <div class="hidden xl:flex flex-col min-w-0 flex-1">
+            <span id="nav-user-name" class="text-sm font-medium text-white truncate">Founder</span>
+            <span id="nav-user-handle" class="text-[11px] text-muted truncate">@1m_founder</span>
+          </div>
+          <span class="hidden xl:inline-flex items-center justify-center w-2 h-2 rounded-full bg-white shadow-[0_0_8px_#fff]"></span>
+        </button>
+      </div>
+    </aside>
+
+    <!-- ==================== CENTER MAIN COLUMN ==================== -->
+    <main id="main-column" class="flex-1 min-w-0 max-w-full lg:max-w-[680px] border-r border-hair min-h-screen pb-24 md:pb-12 transition-all">
+
+      <!-- Sticky Top Glass Header -->
+      <header class="sticky top-0 z-20 glass border-b border-hair px-4 sm:px-5 h-16 flex items-center justify-between gap-3">
+        <div class="flex items-center gap-3 min-w-0">
+          <!-- Mobile Logo -->
+          <button onclick="switchView('home')" class="md:hidden w-8 h-8 rounded-lg bg-white text-black font-bold text-xs flex items-center justify-center shrink-0">1M</button>
+          <h1 id="header-title" class="text-[17px] font-semibold tracking-tight truncate">Home</h1>
+          <span id="firebase-status-badge" class="hidden sm:inline-flex items-center gap-1.5 text-[10px] font-medium px-2.5 py-0.5 rounded-full bg-white/5 border border-hair text-muted cursor-pointer hover:border-white/25" onclick="openSettingsModal()" title="Click to configure Firebase Studio">
+            <span class="w-1.5 h-1.5 rounded-full bg-white/60"></span>
+            <span id="firebase-status-text">Local Sync</span>
+          </span>
+        </div>
+
+        <!-- Millo Quick Search (Mobile/Tablet) & Settings -->
+        <div class="flex items-center gap-2">
+          <button onclick="toggleSearchModal()" class="lg:hidden p-2 rounded-full hover:bg-white/10 text-muted hover:text-white transition-colors" aria-label="Search">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+          </button>
+          <button onclick="toggleFocusMode()" class="md:hidden p-2 rounded-full hover:bg-white/10 text-muted hover:text-white transition-colors" aria-label="Focus Mode">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><circle cx="12" cy="12" r="3"/></svg>
+          </button>
+          <button onclick="openSettingsModal()" class="p-2 rounded-full hover:bg-white/10 text-muted hover:text-white transition-colors" aria-label="Settings & Firebase">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.6.77 1.02 1.4 1.09H21a2 2 0 1 1 0 4h-.09c-.63.07-1.14.49-1.4 1.09Z"/></svg>
+          </button>
+        </div>
+      </header>
+
+      <!-- Dynamic View Container -->
+      <div id="view-container" class="animate-in">
+        <!-- Rendered by JS -->
+      </div>
+    </main>
+
+    <!-- ==================== RIGHT DISCOVERY SIDEBAR (Desktop) ==================== -->
+    <aside id="right-sidebar" class="hidden lg:flex flex-col gap-5 sticky top-0 h-screen w-[340px] xl:w-[370px] px-5 py-4 overflow-y-auto no-scrollbar shrink-0">
+
+      <!-- Millo Powered Global Search -->
+      <div class="relative group">
+        <svg class="w-4 h-4 text-muted group-focus-within:text-white absolute left-4 top-1/2 -translate-y-1/2 transition-colors" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+        <input
+          id="global-search-input"
+          type="text"
+          oninput="handleGlobalSearch(this.value)"
+          placeholder="Search with Millo..."
+          class="w-full bg-surface border border-hair rounded-full pl-11 pr-10 py-2.5 text-sm text-white placeholder:text-muted focus:outline-none focus:border-white/30 transition-all"
+        />
+        <span class="absolute right-3.5 top-1/2 -translate-y-1/2 text-[10px] font-medium px-1.5 py-0.5 rounded bg-white/10 text-muted">⌘K</span>
+      </div>
+
+      <!-- 1M Pulse Live Card -->
+      <div class="rounded-2xl bg-surface border border-hair p-4 space-y-3">
+        <div class="flex items-center justify-between">
+          <div class="flex items-center gap-2">
+            <span class="w-2 h-2 rounded-full bg-white animate-pulse"></span>
+            <h3 class="text-xs font-semibold uppercase tracking-[0.14em] text-white">1M Pulse · Signal</h3>
+          </div>
+          <span class="text-[10px] text-muted">Live AI Digest</span>
+        </div>
+        <p class="text-xs text-muted leading-relaxed">
+          High-signal discussions right now focus on <span class="text-white font-medium">Zero-Noise Algorithms</span>, <span class="text-white font-medium">Creator Value Pools</span>, and <span class="text-white font-medium">Firebase Studio real-time apps</span>.
+        </p>
+        <div class="flex items-center gap-2 pt-1">
+          <button onclick="setFeedFilter('signal'); switchView('home');" class="flex-1 text-xs font-medium py-2 rounded-xl bg-white text-black hover:bg-neutral-200 transition-colors">Enter Signal Feed</button>
+          <button onclick="switchView('circles')" class="px-3 text-xs font-medium py-2 rounded-xl bg-white/5 border border-hair hover:bg-white/10 transition-colors">Circles</button>
+        </div>
+      </div>
+
+      <!-- Trending Topics -->
+      <div class="rounded-2xl bg-surface border border-hair overflow-hidden">
+        <div class="px-4 py-3.5 border-b border-hair flex items-center justify-between">
+          <h3 class="text-sm font-semibold">Trending Now</h3>
+          <span class="text-[10px] uppercase tracking-wider text-muted">Global</span>
+        </div>
+        <div id="trending-list" class="divide-y divide-white/[0.06]">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Who to Follow (High Impact Creators) -->
+      <div class="rounded-2xl bg-surface border border-hair overflow-hidden">
+        <div class="px-4 py-3.5 border-b border-hair">
+          <h3 class="text-sm font-semibold">High-Impact Creators</h3>
+        </div>
+        <div id="suggested-creators" class="divide-y divide-white/[0.06]">
+          <!-- Populated by JS -->
+        </div>
+      </div>
+
+      <!-- Ecosystem Footer -->
+      <div class="px-2 pb-6 text-[11px] text-muted/80 leading-relaxed space-y-1">
+        <div class="flex flex-wrap gap-x-3 gap-y-1">
+          <span class="hover:text-white cursor-pointer">1M TeamSpace</span>
+          <span class="hover:text-white cursor-pointer">Confo</span>
+          <span class="hover:text-white cursor-pointer">Pulse</span>
+          <span class="hover:text-white cursor-pointer">Vault</span>
+          <span class="hover:text-white cursor-pointer">Scribe</span>
+          <span class="hover:text-white cursor-pointer">Millo</span>
+        </div>
+        <p>© 2026 1M Enterprise Ltd. · 1 Million Ltd.</p>
+      </div>
+    </aside>
+  </div>
+
+  <!-- ==================== MOBILE BOTTOM NAVIGATION BAR ==================== -->
+  <nav id="mobile-nav" class="md:hidden fixed bottom-0 inset-x-0 z-40 glass border-t border-hair flex items-center justify-around px-2 py-2.5">
+    <!-- Populated by JS -->
+  </nav>
+
+  <!-- ==================== MODALS & OVERLAYS ==================== -->
+
+  <!-- Modal Root -->
+  <div id="modal-root" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-black/75 backdrop-blur-sm">
+    <div id="modal-content" class="w-full max-w-xl bg-elevated border border-white/15 rounded-3xl shadow-2xl overflow-hidden animate-modal max-h-[90vh] flex flex-col">
+      <!-- Dynamic Modal Body -->
+    </div>
+  </div>
+
+  <!-- Story Viewer Fullscreen Overlay -->
+  <div id="story-viewer" class="fixed inset-0 z-50 hidden items-center justify-center bg-black/95 backdrop-blur-xl">
+    <div class="relative w-full max-w-[420px] h-full sm:h-[86vh] sm:rounded-3xl overflow-hidden bg-surface border border-white/10 flex flex-col">
+      <!-- Progress Bars -->
+      <div id="story-progress-container" class="absolute top-3 left-3 right-3 flex gap-1.5 z-20"></div>
+      <!-- Header -->
+      <div class="absolute top-7 left-4 right-4 flex items-center justify-between z-20">
+        <div class="flex items-center gap-2.5">
+          <img id="story-avatar" src="" alt="" class="w-9 h-9 rounded-full object-cover border border-white/40" />
+          <div>
+            <p id="story-name" class="text-sm font-semibold text-white leading-none"></p>
+            <p id="story-time" class="text-[11px] text-white/70 mt-0.5"></p>
+          </div>
+        </div>
+        <button onclick="closeStoryViewer()" class="w-8 h-8 rounded-full bg-black/50 text-white flex items-center justify-center hover:bg-black/80">✕</button>
+      </div>
+      <!-- Click Zones -->
+      <div class="absolute inset-0 z-10 flex">
+        <div class="w-1/3 h-full cursor-pointer" onclick="prevStory()"></div>
+        <div class="w-2/3 h-full cursor-pointer" onclick="nextStory()"></div>
+      </div>
+      <!-- Media & Caption -->
+      <div id="story-canvas" class="flex-1 flex flex-col items-center justify-center p-8 text-center bg-gradient-to-b from-neutral-900 via-obsidian to-black">
+        <p id="story-caption" class="text-xl sm:text-2xl font-semibold tracking-tight leading-snug text-white max-w-xs"></p>
+        <span id="story-tag" class="mt-4 text-xs px-3 py-1 rounded-full bg-white/10 border border-white/15 text-white/80"></span>
+      </div>
+      <!-- Reply Bar -->
+      <form onsubmit="sendStoryReply(event)" class="relative z-20 p-3 border-t border-hair bg-obsidian/90 flex items-center gap-2">
+        <input id="story-reply-input" type="text" placeholder="Reply to story..." class="flex-1 bg-white/5 border border-white/15 rounded-full px-4 py-2 text-xs text-white placeholder:text-muted focus:outline-none focus:border-white/40" />
+        <button type="submit" class="px-4 py-2 rounded-full bg-white text-black text-xs font-semibold hover:bg-neutral-200">Send</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast Container -->
+  <div id="toast-container" class="fixed bottom-20 md:bottom-6 left-1/2 -translate-x-1/2 z-[60] flex flex-col gap-2 items-center pointer-events-none"></div>
+
+  <!-- ==================== APPLICATION LOGIC & FIREBASE ARCHITECTURE ==================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1M SOCIAL — REAL-TIME FIREBASE STUDIO / FIRESTORE INTEGRATION HOOK
+     * =========================================================================
+     * To enable real-time multi-user sync via Google Firebase Studio (Spark plan):
+     * 1. Paste your firebaseConfig object below (or save it in the Settings modal).
+     * 2. Load Firebase SDK v10 modules if deploying with live backend.
+     * 3. By default, the app runs seamlessly with instant localStorage persistence
+     *    so every action works out of the box with zero configuration.
+     */
+    const FIREBASE_CONFIG_KEY = '1m_social_firebase_config';
+    let firebaseActive = false;
+
+    function getFirebaseConfig() {
+      try {
+        const raw = localStorage.getItem(FIREBASE_CONFIG_KEY);
+        return raw ? JSON.parse(raw) : null;
+      } catch {
+        return null;
+      }
+    }
+
+    function initFirebaseHook() {
+      const cfg = getFirebaseConfig();
+      const badgeText = document.getElementById('firebase-status-text');
+      if (cfg && cfg.apiKey && cfg.projectId) {
+        firebaseActive = true;
+        if (badgeText) badgeText.textContent = `Firebase · ${cfg.projectId}`;
+        // Real-time onSnapshot hook goes here when live SDK is linked
+        console.log('[1M Social] Firebase Studio config detected:', cfg.projectId);
+      } else {
+        firebaseActive = false;
+        if (badgeText) badgeText.textContent = 'Local Sync';
+      }
+    }
+
+    /**
+     * =========================================================================
+     * STATE & RICH MOCK DATA
+     * =========================================================================
+     */
+    const STORAGE_KEY = '1m_social_state_v1';
+
+    const DEFAULT_STATE = {
+      activeView: 'home',
+      feedFilter: 'for-you',
+      focusMode: false,
+      searchQuery: '',
+      profileTab: 'posts',
+      user: {
+        name: '1M Founder',
+        handle: '@1m_founder',
+        bio: 'Building the 1M Enterprise Ltd. ecosystem — TeamSpace, Confo, Pulse, Vault, Scribe, Millo & 1M Social. Obsessed with high-signal technology.',
+        location: 'Dhaka · Global',
+        website: '1mltd.org',
+        avatar: 'https://placehold.co/160x160/14161c/ffffff?text=1M',
+        banner: 'https://placehold.co/900x260/0b0c10/2b2f3a?text=1M+ENTERPRISE+NETWORK',
+        followers: 148200,
+        following: 412,
+        impactScore: 98.4,
+        credits: 4250,
+      },
+      stories: [
+        { id: 's1', name: '1M Founder', handle: '@1m_founder', avatar: 'https://placehold.co/96x96/1a1d24/ffffff?text=1M', time: '12m ago', caption: '1M Social v1 is officially live. Zero ads, pure signal, real-time architecture. 🚀', tag: '#1MSocial', seen: false },
+        { id: 's2', name: 'Arianna Vance', handle: '@arianna', avatar: 'https://placehold.co/96x96/22252e/ffffff?text=AV', time: '45m ago', caption: 'Just switched my entire design team from X + Discord to 1M Circles.', tag: '#Design', seen: false },
+        { id: 's3', name: 'Dr. Rafiq Hasan', handle: '@rafiq_ai', avatar: 'https://placehold.co/96x96/1c1f26/ffffff?text=RH', time: '2h ago', caption: 'Context Notes just stopped a huge viral rumor in under 4 minutes.', tag: '#Signal', seen: false },
+        { id: 's4', name: 'Zayn Malik Lab', handle: '@zaynlab', avatar: 'https://placehold.co/96x96/111318/ffffff?text=ZL', time: '3h ago', caption: 'Deploying our next app with Google Firebase Studio + 1M Pulse hooks.', tag: '#BuildInPublic', seen: false },
+        { id: 's5', name: 'Sora Takahashi', handle: '@sora_ux', avatar: 'https://placehold.co/96x96/262932/ffffff?text=ST', time: '5h ago', caption: 'Black & white UI with Poppins hits different. Pure calm.', tag: '#Minimalism', seen: true },
+      ],
+      posts: [
+        {
+          id: 'p1',
+          author: '1M Founder',
+          handle: '@1m_founder',
+          avatar: 'https://placehold.co/96x96/1a1d24/ffffff?text=1M',
+          verified: true,
+          impactScore: 98,
+          time: '14m',
+          timestamp: Date.now() - 14 * 60000,
+          type: 'post',
+          audience: 'Public',
+          signal: true,
+          content: 'Why we built 1M Social to surpass legacy platforms:\n\n1. Zerorage-bait algorithm — switch between For You, Following, Signal, and Chronological anytime.\n2. Community Context Notes directly under every claim.\n3. Native Creator Value Exchange (instant tips, no 50% middleman cut).\n4. One-click AI TL;DR & Distraction-free Focus Mode.\n\nWelcome to the trillion-dollar standard.',
+          summary: [
+            '1M Social removes rage-bait with a user-controlled Signal feed.',
+            'Built-in Context Notes verify facts directly under posts.',
+            'Creators earn direct value tips with zero platform bloat.',
+          ],
+          contextNote: 'Verified by 1M Pulse: All 4 features listed are active in this live build and persist seamlessly across sessions.',
+          tags: ['#1MSocial', '#1MEnterprise', '#FutureOfSocial'],
+          media: '',
+          likes: 4820,
+          reposts: 1290,
+          tips: 640,
+          liked: false,
+          reposted: false,
+          bookmarked: false,
+          comments: [
+            { id: 'c1', author: 'Arianna Vance', handle: '@arianna', text: 'The monochrome Poppins aesthetic is genuinely breathtaking. Best UI I have seen all year.', time: '9m' },
+            { id: 'c2', author: 'Dr. Rafiq Hasan', handle: '@rafiq_ai', text: 'Signal Mode alone makes this 10x healthier than traditional feeds.', time: '4m' },
+          ],
+        },
+        {
+          id: 'p2',
+          author: 'Dr. Rafiq Hasan',
+          handle: '@rafiq_ai',
+          avatar: 'https://placehold.co/96x96/1c1f26/ffffff?text=RH',
+          verified: true,
+          impactScore: 94,
+          time: '1h',
+          timestamp: Date.now() - 60 * 60000,
+          type: 'poll',
+          audience: 'Public',
+          signal: true,
+          content: 'Quick vote for the next major upgrade to the 1M Social ecosystem — what should ship first?',
+          poll: {
+            question: 'Next flagship feature for 1M Social:',
+            options: [
+              { id: 'o1', text: 'Voice Rooms (Confo integration)', votes: 612 },
+              { id: 'o2', text: 'Millo AI Deep Search for Threads', votes: 845 },
+              { id: 'o3', text: 'Encrypted Group Vaults', votes: 394 },
+            ],
+            votedId: null,
+          },
+          tags: ['#Poll', '#Millo', '#Confo'],
+          likes: 1120,
+          reposts: 310,
+          tips: 120,
+          liked: false,
+          reposted: false,
+          bookmarked: false,
+          comments: [],
+        },
+        {
+          id: 'p3',
+          author: 'Arianna Vance',
+          handle: '@arianna',
+          avatar: 'https://placehold.co/96x96/22252e/ffffff?text=AV',
+          verified: true,
+          impactScore: 91,
+          time: '3h',
+          timestamp: Date.now() - 180 * 60000,
+          type: 'post',
+          audience: 'Public',
+          signal: false,
+          content: 'Minimalism is not the absence of features. It is the perfection of clarity. Toggle Focus Mode in the left rail and read your feed like a printed monograph.',
+          media: 'https://placehold.co/800x420/0d0f14/e5e7eb?text=SIGNAL+OVER+NOISE+%E2%80%A2+1M+SOCIAL',
+          tags: ['#Design', '#Minimalism'],
+          likes: 2340,
+          reposts: 490,
+          tips: 215,
+          liked: false,
+          reposted: false,
+          bookmarked: false,
+          comments: [
+            { id: 'c3', author: 'Sora Takahashi', handle: '@sora_ux', text: 'Pure poetry. The micro-interactions feel effortless.', time: '1h' },
+          ],
+        },
+      ],
+      reels: [
+        { id: 'r1', author: '1M Founder', handle: '@1m_founder', title: 'Inside the 1M Enterprise Suite', desc: 'How TeamSpace, Confo, Pulse, Vault, Scribe & Millo connect into one unified operating system.', likes: '18.4K', comments: '1.2K', gradient: 'from-neutral-800 via-neutral-950 to-black' },
+        { id: 'r2', author: 'Arianna Vance', handle: '@arianna', title: 'Designing a Trillion-Dollar UI', desc: 'Why strict black-and-white interfaces command attention and reduce cognitive fatigue.', likes: '42.1K', comments: '3.4K', gradient: 'from-zinc-800 via-stone-950 to-black' },
+        { id: 'r3', author: 'Dr. Rafiq Hasan', handle: '@rafiq_ai', title: 'Stopping Misinfo in Real Time', desc: 'Community Context Notes + Trust Score badges create accountability without censorship.', likes: '29.8K', comments: '2.1K', gradient: 'from-neutral-700 via-neutral-900 to-black' },
+      ],
+      circles: [
+        { id: 'g1', name: '1M Builders & Founders', members: '42.8K', desc: 'Ship SaaS, share revenue milestones, and build high-impact products together.', joined: true, tag: 'Entrepreneurship' },
+        { id: 'g2', name: 'Firebase Studio Architects', members: '18.2K', desc: 'Real-time Firestore patterns, security rules, and zero-cost scaling on Spark plan.', joined: true, tag: 'Engineering' },
+        { id: 'g3', name: 'Monochrome UI Designers', members: '29.4K', desc: 'Crafting timeless, distraction-free web and mobile interfaces.', joined: false, tag: 'Design' },
+        { id: 'g4', name: 'Bangladesh Tech 100', members: '61.5K', desc: 'The official community for the 100 Google Tech Projects initiative.', joined: true, tag: 'Innovation' },
+      ],
+      messages: [
+        {
+          id: 'm1',
+          name: 'Arianna Vance',
+          handle: '@arianna',
+          avatar: 'https://placehold.co/80x80/22252e/ffffff?text=AV',
+          online: true,
+          unread: 1,
+          history: [
+            { from: 'them', text: 'Hey! Just explored the new 1M Social build — the glass header and Poppins font look unreal.', time: '10:12 AM' },
+            { from: 'me', text: 'Thank you! We are connecting it to Firebase Studio next for global real-time sync.', time: '10:14 AM' },
+            { from: 'them', text: 'Count me in for the design Circle launch. Let me know when Confo audio rooms drop!', time: '10:15 AM' },
+          ],
+        },
+        {
+          id: 'm2',
+          name: 'Dr. Rafiq Hasan',
+          handle: '@rafiq_ai',
+          avatar: 'https://placehold.co/80x80/1c1f26/ffffff?text=RH',
+          online: true,
+          unread: 0,
+          history: [
+            { from: 'them', text: 'The AI TL;DR feature saved me 20 minutes this morning.', time: 'Yesterday' },
+            { from: 'me', text: 'Glad it helps! Signal over noise always.', time: 'Yesterday' },
+          ],
+        },
+      ],
+      activeChatId: 'm1',
+      notifications: [
+        { id: 'n1', type: 'tip', text: '<strong>Arianna Vance</strong> tipped you <strong>25 Credits</strong> for your post on 1M Social.', time: '8m ago', unread: true },
+        { id: 'n2', type: 'like', text: '<strong>Dr. Rafiq Hasan</strong> and 41 others liked your broadcast.', time: '22m ago', unread: true },
+        { id: 'n3', type: 'note', text: '<strong>1M Pulse</strong> verified a Context Note on your thread.', time: '1h ago', unread: false },
+        { id: 'n4', type: 'circle', text: 'You were promoted to Admin in <strong>1M Builders & Founders</strong>.', time: '3h ago', unread: false },
+      ],
+      trending: [
+        { tag: '#1MSocial', category: 'Technology · Trending', count: '128K posts' },
+        { tag: '#FirebaseStudio', category: 'Developers', count: '44.2K posts' },
+        { tag: '#SignalOverNoise', category: 'Culture', count: '89.1K posts' },
+        { tag: '#MilloSearch', category: '1M Enterprise', count: '21.7K posts' },
+      ],
+      creators: [
+        { name: 'Arianna Vance', handle: '@arianna', bio: 'Design Lead · Minimalist UI', avatar: 'https://placehold.co/80x80/22252e/ffffff?text=AV', following: false },
+        { name: 'Dr. Rafiq Hasan', handle: '@rafiq_ai', bio: 'AI Safety & Signal Research', avatar: 'https://placehold.co/80x80/1c1f26/ffffff?text=RH', following: true },
+        { name: 'Sora Takahashi', handle: '@sora_ux', bio: 'Typography & Motion Systems', avatar: 'https://placehold.co/80x80/262932/ffffff?text=ST', following: false },
+      ],
+    };
+
+    let state = loadState();
+    let activeStoryIndex = 0;
+    let storyTimer = null;
+
+    function loadState() {
+      try {
+        const saved = localStorage.getItem(STORAGE_KEY);
+        if (saved) {
+          return { ...DEFAULT_STATE, ...JSON.parse(saved) };
+        }
+      } catch (e) {
+        console.warn('Could not load saved state:', e);
+      }
+      return JSON.parse(JSON.stringify(DEFAULT_STATE));
+    }
+
+    function saveState() {
+      try {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+      } catch (e) {
+        console.warn('Storage save failed:', e);
+      }
+    }
+
+    /**
+     * =========================================================================
+     * NAVIGATION & ICONS
+     * =========================================================================
+     */
+    const NAV_ITEMS = [
+      { id: 'home', label: 'Home', icon: '<path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5.5v-6.5h-5V21H4a1 1 0 0 1-1-1v-9.5Z"/>' },
+      { id: 'explore', label: 'Explore', icon: '<circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/>' },
+      { id: 'reels', label: 'Reels', icon: '<rect x="3" y="3" width="18" height="18" rx="4"/><path d="m10 8 6 4-6 4V8Z"/>' },
+      { id: 'circles', label: 'Circles', icon: '<circle cx="9" cy="7" r="4"/><path d="M3 21v-2a4 4 0 0 1 4-4h4a4 4 0 0 1 4 4v2"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/><path d="M21 21v-2a4 4 0 0 0-3-3.85"/>' },
+      { id: 'messages', label: 'Messages', icon: '<path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/>' },
+      { id: 'notifications', label: 'Pulse', icon: '<path d="M18 8a6 6 0 0 0-12 0c0 7-3 9-3 9h18s-3-2-3-9"/><path d="M13.73 21a2 2 0 0 1-3.46 0"/>' },
+      { id: 'profile', label: 'Profile', icon: '<circle cx="12" cy="8" r="4"/><path d="M4 21v-1a7 7 0 0 1 16 0v1"/>' },
+    ];
+
+    function renderNavigation() {
+      const desktopNav = document.getElementById('desktop-nav');
+      const mobileNav = document.getElementById('mobile-nav');
+      const unreadNotifs = state.notifications.filter(n => n.unread).length;
+      const unreadMsgs = state.messages.reduce((acc, m) => acc + (m.unread || 0), 0);
+
+      desktopNav.innerHTML = NAV_ITEMS.map(item => {
+        const active = state.activeView === item.id;
+        const badge = item.id === 'notifications' && unreadNotifs ? unreadNotifs : (item.id === 'messages' && unreadMsgs ? unreadMsgs : 0);
+        return `
+          <button onclick="switchView('${item.id}')" class="relative flex items-center justify-center xl:justify-start gap-3.5 px-3 py-2.5 rounded-2xl transition-all ${active ? 'bg-white/10 text-white font-semibold' : 'text-muted hover:bg-white/5 hover:text-white'}">
+            <svg class="w-5 h-5 shrink-0" viewBox="0 0 24 24" fill="${active ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="${active ? '1.6' : '1.8'}" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
+            <span class="hidden xl:inline text-[14px]">${item.label}</span>
+            ${badge ? `<span class="absolute top-2 right-2 xl:static xl:ml-auto text-[10px] font-bold px-1.5 py-0.5 rounded-full bg-white text-black leading-none">${badge}</span>` : ''}
+          </button>
+        `;
+      }).join('');
+
+      mobileNav.innerHTML = NAV_ITEMS.slice(0, 5).map(item => {
+        const active = state.activeView === item.id;
+        return `
+          <button onclick="switchView('${item.id}')" class="flex flex-col items-center justify-center gap-1 p-1.5 ${active ? 'text-white' : 'text-muted'}">
+            <svg class="w-5 h-5" viewBox="0 0 24 24" fill="${active ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${item.icon}</svg>
+            <span class="text-[10px] font-medium">${item.label}</span>
+          </button>
+        `;
+      }).join('') + `
+        <button onclick="openComposerModal()" class="w-10 h-10 rounded-full bg-white text-black flex items-center justify-center shadow-lg">
+          <svg class="w-5 h-5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"><path d="M12 5v14M5 12h14"/></svg>
+        </button>
+      `;
+
+      // Update user mini card
+      document.getElementById('nav-user-avatar').src = state.user.avatar;
+      document.getElementById('nav-user-name').textContent = state.user.name;
+      document.getElementById('nav-user-handle').textContent = state.user.handle;
+    }
+
+    function renderSidebar() {
+      const trendingEl = document.getElementById('trending-list');
+      trendingEl.innerHTML = state.trending.map(t => `
+        <button onclick="handleGlobalSearch('${t.tag}'); switchView('explore');" class="w-full text-left px-4 py-3 hover:bg-white/[0.03] transition-colors">
+          <p class="text-[11px] text-muted">${t.category}</p>
+          <p class="text-sm font-semibold text-white mt-0.5">${t.tag}</p>
+          <p class="text-[11px] text-muted mt-0.5 metric-count">${t.count}</p>
+        </button>
+      `).join('');
+
+      const creatorsEl = document.getElementById('suggested-creators');
+      creatorsEl.innerHTML = state.creators.map((c, idx) => `
+        <div class="px-4 py-3 flex items-center gap-3 hover:bg-white/[0.03] transition-colors">
+          <img src="${c.avatar}" alt="${c.name}" class="w-9 h-9 rounded-full object-cover border border-hair shrink-0" />
+          <div class="min-w-0 flex-1">
+            <p class="text-xs font-semibold text-white truncate">${c.name}</p>
+            <p class="text-[11px] text-muted truncate">${c.handle}</p>
+          </div>
+          <button onclick="toggleFollowCreator(${idx})" class="text-[11px] font-semibold px-3 py-1.5 rounded-full transition-all ${c.following ? 'bg-white/10 text-white border border-hair' : 'bg-white text-black hover:bg-neutral-200'}">
+            ${c.following ? 'Following' : 'Follow'}
+          </button>
+        </div>
+      `).join('');
+    }
+
+    function toggleFollowCreator(idx) {
+      state.creators[idx].following = !state.creators[idx].following;
+      saveState();
+      renderSidebar();
+      showToast(state.creators[idx].following ? `Following ${state.creators[idx].name}` : `Unfollowed ${state.creators[idx].name}`);
+    }
+
+    function switchView(viewId) {
+      state.activeView = viewId;
+      if (viewId === 'notifications') {
+        state.notifications.forEach(n => n.unread = false);
+      }
+      saveState();
+      const titles = {
+        home: 'Home Feed',
+        explore: 'Explore · Millo',
+        reels: 'Reels',
+        circles: 'Circles',
+        messages: 'Messages',
+        notifications: '1M Pulse',
+        profile: state.user.name,
+      };
+      document.getElementById('header-title').textContent = titles[viewId] || '1M Social';
+      renderNavigation();
+      renderActiveView();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function toggleFocusMode() {
+      state.focusMode = !state.focusMode;
+      document.body.classList.toggle('focus-mode', state.focusMode);
+      const pill = document.getElementById('focus-pill');
+      if (pill) {
+        pill.textContent = state.focusMode ? 'ON' : 'OFF';
+        pill.className = state.focusMode
+          ? 'hidden xl:inline-block text-[10px] px-2 py-0.5 rounded-full bg-white text-black font-semibold'
+          : 'hidden xl:inline-block text-[10px] px-2 py-0.5 rounded-full bg-white/10 text-muted';
+      }
+      showToast(state.focusMode ? 'Focus Mode enabled — distraction-free reading' : 'Focus Mode disabled');
+    }
+
+    function handleGlobalSearch(q) {
+      state.searchQuery = q.trim();
+      const input = document.getElementById('global-search-input');
+      if (input && input.value !== q) input.value = q;
+      if (state.activeView === 'explore' || state.activeView === 'home') {
+        renderActiveView();
+      }
+    }
+
+    /**
+     * =========================================================================
+     * VIEW RENDERERS
+     * =========================================================================
+     */
+    function renderActiveView() {
+      const container = document.getElementById('view-container');
+      container.classList.remove('animate-in');
+      void container.offsetWidth;
+      container.classList.add('animate-in');
+
+      switch (state.activeView) {
+        case 'home': return renderHomeView(container);
+        case 'explore': return renderExploreView(container);
+        case 'reels': return renderReelsView(container);
+        case 'circles': return renderCirclesView(container);
+        case 'messages': return renderMessagesView(container);
+        case 'notifications': return renderNotificationsView(container);
+        case 'profile': return renderProfileView(container);
+      }
+    }
+
+    function setFeedFilter(filter) {
+      state.feedFilter = filter;
+      saveState();
+      renderActiveView();
+    }
+
+    function renderHomeView(container) {
+      const filters = [
+        { id: 'for-you', label: 'For You' },
+        { id: 'following', label: 'Following' },
+        { id: 'signal', label: 'Signal' },
+        { id: 'chrono', label: 'Latest' },
+      ];
+
+      let posts = [...state.posts];
+      if (state.searchQuery) {
+        const q = state.searchQuery.toLowerCase();
+        posts = posts.filter(p => p.content.toLowerCase().includes(q) || p.author.toLowerCase().includes(q) || (p.tags || []).some(t => t.toLowerCase().includes(q)));
+      }
+      if (state.feedFilter === 'signal') {
+        posts = posts.filter(p => p.signal || p.impactScore >= 92);
+      } else if (state.feedFilter === 'chrono') {
+        posts.sort((a, b) => (b.timestamp || 0) - (a.timestamp || 0));
+      }
+
+      container.innerHTML = `
+        <!-- Ephemeral Stories Bar -->
+        <section class="px-4 py-4 border-b border-hair flex items-center gap-4 overflow-x-auto no-scrollbar">
+          ${state.stories.map((s, idx) => `
+            <button onclick="openStoryViewer(${idx})" class="flex flex-col items-center gap-1.5 shrink-0 group focus:outline-none">
+              <div class="p-[2px] rounded-full ${s.seen ? 'story-ring-seen' : 'story-ring'} group-hover:scale-105 transition-transform">
+                <div class="p-[2px] rounded-full bg-obsidian">
+                  <img src="${s.avatar}" alt="${s.name}" class="w-14 h-14 rounded-full object-cover" />
+                </div>
+              </div>
+              <span class="text-[11px] ${s.seen ? 'text-muted' : 'text-white font-medium'} max-w-[66px] truncate">${s.name.split(' ')[0]}</span>
+            </button>
+          `).join('')}
+        </section>
+
+        <!-- Algorithmic Feed Switcher -->
+        <div class="flex border-b border-hair bg-obsidian/50">
+          ${filters.map(f => `
+            <button onclick="setFeedFilter('${f.id}')" class="flex-1 py-3 text-xs sm:text-sm font-medium relative transition-colors ${state.feedFilter === f.id ? 'text-white' : 'text-muted hover:text-white/80'}">
+              ${f.label}
+              ${state.feedFilter === f.id ? '<span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-10 h-[2px] rounded-full bg-white"></span>' : ''}
+            </button>
+          `).join('')}
+        </div>
+
+        <!-- Inline Quick Composer -->
+        <div class="px-4 sm:px-5 py-4 border-b border-hair flex gap-3.5">
+          <img src="${state.user.avatar}" alt="You" class="w-10 h-10 rounded-full object-cover border border-hair shrink-0" />
+          <div class="flex-1 min-w-0">
+            <textarea id="quick-post-input" rows="2" placeholder="Broadcast something worth reading..." class="w-full bg-transparent text-sm sm:text-[15px] text-white placeholder:text-muted focus:outline-none resize-none"></textarea>
+            <div class="flex items-center justify-between pt-2.5 border-t border-white/[0.06] mt-1">
+              <div class="flex items-center gap-1.5">
+                <button onclick="openComposerModal('media')" class="p-2 rounded-full text-muted hover:text-white hover:bg-white/5 transition-colors" title="Attach Media">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="m21 15-5-5L5 21"/></svg>
+                </button>
+                <button onclick="openComposerModal('poll')" class="p-2 rounded-full text-muted hover:text-white hover:bg-white/5 transition-colors" title="Create Poll">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M18 20V10M12 20V4M6 20v-6"/></svg>
+                </button>
+                <button onclick="openComposerModal('thread')" class="text-[11px] px-2.5 py-1 rounded-full bg-white/5 border border-hair text-muted hover:text-white transition-colors">Thread</button>
+              </div>
+              <button onclick="submitQuickPost()" class="px-5 py-1.5 rounded-full bg-white text-black text-xs font-semibold hover:bg-neutral-200 active:scale-95 transition-all">Post</button>
+            </div>
+          </div>
+        </div>
+
+        <!-- Feed Stream -->
+        <div class="divide-y divide-white/[0.08]">
+          ${posts.length ? posts.map(renderPostCard).join('') : `<div class="p-12 text-center text-muted text-sm">No posts match this filter yet. Try broadcasting something new!</div>`}
+        </div>
+      `;
+    }
+
+    function renderPostCard(p) {
+      const safeContent = escapeHtml(p.content).replace(/\n/g, '<br/>');
+      const totalVotes = p.poll ? p.poll.options.reduce((a, o) => a + o.votes, 0) : 0;
+
+      return `
+        <article class="px-4 sm:px-5 py-5 hover:bg-white/[0.015] transition-colors">
+          <div class="flex gap-3.5">
+            <img src="${p.avatar}" alt="${p.author}" class="w-10 h-10 rounded-full object-cover border border-hair shrink-0" />
+            <div class="flex-1 min-w-0 space-y-2.5">
+              <!-- Post Header -->
+              <div class="flex items-start justify-between gap-2">
+                <div class="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 leading-tight">
+                  <span class="text-sm font-semibold text-white">${p.author}</span>
+                  ${p.verified ? `<svg class="w-3.5 h-3.5 text-white shrink-0" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2 14.9 4.2l3.6-.3 1.4 3.4 3.1 2-.5 3.6 1.5 3.3-2.9 2.3-.2 3.6-3.6.7-2.2 2.9-3.3-1.4-3.3 1.4-2.2-2.9-3.6-.7-.2-3.6-2.9-2.3 1.5-3.3-.5-3.6 3.1-2 1.4-3.4 3.6.3L12 2Zm-1.2 13.6 5.4-5.4-1.4-1.4-4 4-2-2-1.4 1.4 3.4 3.4Z"/></svg>` : ''}
+                  <span class="text-xs text-muted">${p.handle}</span>
+                  <span class="text-xs text-muted">· ${p.time}</span>
+                  ${p.impactScore ? `<span class="text-[10px] px-2 py-0.5 rounded-full bg-white/5 border border-hair text-muted metric-count" title="Verified Impact Score">Impact ${p.impactScore}</span>` : ''}
+                </div>
+                ${p.summary ? `<button onclick="toggleSummary('${p.id}')" class="text-[10px] font-medium px-2.5 py-1 rounded-full bg-white/5 border border-hair hover:bg-white/15 transition-colors shrink-0">AI TL;DR</button>` : ''}
+              </div>
+
+              <!-- AI Smart Summary Drawer -->
+              ${p.summary ? `
+                <div id="summary-${p.id}" class="hidden rounded-2xl bg-surface border border-white/15 p-3.5 text-xs space-y-1.5 animate-in">
+                  <p class="font-semibold text-white uppercase tracking-wider text-[10px]">1M Pulse · Summary</p>
+                  <ul class="list-disc list-inside text-muted space-y-1">
+                    ${p.summary.map(s => `<li>${s}</li>`).join('')}
+                  </ul>
+                </div>
+              ` : ''}
+
+              <!-- Post Body -->
+              <p class="text-[14px] leading-relaxed text-white/95 break-words">${safeContent}</p>
+
+              <!-- Hashtags -->
+              ${p.tags && p.tags.length ? `
+                <div class="flex flex-wrap gap-2">
+                  ${p.tags.map(t => `<button onclick="handleGlobalSearch('${t}'); switchView('explore');" class="text-xs text-muted hover:text-white transition-colors">${t}</button>`).join('')}
+                </div>
+              ` : ''}
+
+              <!-- Media -->
+              ${p.media ? `<img src="${p.media}" alt="Post media" onerror="this.style.display='none'" class="w-full rounded-2xl border border-hair object-cover max-h-[420px] mt-1" />` : ''}
+
+              <!-- Interactive Poll -->
+              ${p.poll ? `
+                <div class="rounded-2xl bg-surface border border-hair p-3.5 space-y-2 mt-2">
+                  <p class="text-xs font-medium text-white">${p.poll.question}</p>
+                  ${p.poll.options.map(opt => {
+                    const voted = p.poll.votedId !== null;
+                    const isMine = p.poll.votedId === opt.id;
+                    const pct = totalVotes ? Math.round((opt.votes / totalVotes) * 100) : 0;
+                    return `
+                      <button onclick="votePoll('${p.id}', '${opt.id}')" class="relative w-full text-left px-3.5 py-2.5 rounded-xl border ${isMine ? 'border-white' : 'border-hair'} bg-elevated overflow-hidden transition-all hover:border-white/40">
+                        ${voted ? `<span class="absolute inset-y-0 left-0 bg-white/15 transition-all duration-500" style="width:${pct}%"></span>` : ''}
+                        <div class="relative flex items-center justify-between text-xs">
+                          <span class="${isMine ? 'font-semibold text-white' : 'text-white/90'}">${opt.text}</span>
+                          ${voted ? `<span class="font-semibold text-white">${pct}%</span>` : ''}
+                        </div>
+                      </button>
+                    `;
+                  }).join('')}
+                  <p class="text-[11px] text-muted pt-1 metric-count">${totalVotes.toLocaleString()} votes · Poll closes in 24h</p>
+                </div>
+              ` : ''}
+
+              <!-- Community Context Note -->
+              ${p.contextNote ? `
+                <div class="rounded-2xl bg-white/[0.03] border border-white/10 p-3 flex items-start gap-2.5 text-xs">
+                  <svg class="w-4 h-4 text-white shrink-0 mt-0.5" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10Z"/><path d="m9 12 2 2 4-4"/></svg>
+                  <div>
+                    <span class="font-semibold text-white">Context Note:</span>
+                    <span class="text-muted"> ${p.contextNote}</span>
+                  </div>
+                </div>
+              ` : ''}
+
+              <!-- Action Bar -->
+              <div class="flex items-center justify-between pt-2 text-muted">
+                <button onclick="toggleLike('${p.id}', this)" class="flex items-center gap-1.5 text-xs hover:text-white transition-colors ${p.liked ? 'text-white font-semibold' : ''}">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${p.liked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><path d="M20.84 4.61a5.5 5.5 0 0 0-7.78 0L12 5.67l-1.06-1.06a5.5 5.5 0 0 0-7.78 7.78l1.06 1.06L12 21.23l7.78-7.78 1.06-1.06a5.5 5.5 0 0 0 0-7.78Z"/></svg>
+                  <span class="metric-count">${formatNum(p.likes)}</span>
+                </button>
+
+                <button onclick="toggleComments('${p.id}')" class="flex items-center gap-1.5 text-xs hover:text-white transition-colors">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                  <span class="metric-count">${(p.comments || []).length}</span>
+                </button>
+
+                <button onclick="toggleRepost('${p.id}')" class="flex items-center gap-1.5 text-xs hover:text-white transition-colors ${p.reposted ? 'text-white font-semibold' : ''}">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="m17 2 4 4-4 4"/><path d="M3 11v-1a4 4 0 0 1 4-4h14"/><path d="m7 22-4-4 4-4"/><path d="M21 13v1a4 4 0 0 1-4 4H3"/></svg>
+                  <span class="metric-count">${formatNum(p.reposts)}</span>
+                </button>
+
+                <button onclick="openTipModal('${p.id}')" class="flex items-center gap-1.5 text-xs hover:text-white transition-colors" title="Tip Creator">
+                  <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><circle cx="12" cy="12" r="9"/><path d="M12 7v10M9.5 9.5a2.5 2.5 0 0 1 5 0c0 2-5 2-5 4a2.5 2.5 0 0 0 5 0"/></svg>
+                  <span class="metric-count">${formatNum(p.tips || 0)}</span>
+                </button>
+
+                <div class="flex items-center gap-2">
+                  <button onclick="toggleBookmark('${p.id}')" class="hover:text-white transition-colors ${p.bookmarked ? 'text-white' : ''}" title="Save">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="${p.bookmarked ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="1.8"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                  </button>
+                  <button onclick="sharePost('${p.id}')" class="hover:text-white transition-colors" title="Share link">
+                    <svg class="w-4 h-4" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><polyline points="16 6 12 2 8 6"/><line x1="12" y1="2" x2="12" y2="15"/></svg>
+                  </button>
+                </div>
+              </div>
+
+              <!-- Expandable Comment Drawer -->
+              <div id="comments-${p.id}" class="hidden pt-3 mt-2 border-t border-white/[0.06] space-y-3">
+                <div class="space-y-2.5">
+                  ${(p.comments || []).map(c => `
+                    <div class="flex gap-2.5 text-xs bg-surface/60 p-2.5 rounded-xl border border-white/[0.05]">
+                      <div class="w-6 h-6 rounded-full bg-white/10 flex items-center justify-center font-semibold text-[10px] shrink-0">${c.author[0]}</div>
+                      <div class="min-w-0 flex-1">
+                        <span class="font-semibold text-white">${c.author}</span>
+                        <span class="text-muted ml-1">${c.handle} · ${c.time}</span>
+                        <p class="text-white/90 mt-0.5 leading-relaxed">${escapeHtml(c.text)}</p>
+                      </div>
+                    </div>
+                  `).join('')}
+                </div>
+                <form onsubmit="addComment(event, '${p.id}')" class="flex gap-2">
+                  <input id="comment-input-${p.id}" type="text" placeholder="Add a high-signal reply..." class="flex-1 bg-surface border border-hair rounded-full px-3.5 py-2 text-xs text-white placeholder:text-muted focus:outline-none focus:border-white/30" />
+                  <button type="submit" class="px-4 py-2 rounded-full bg-white text-black text-xs font-semibold hover:bg-neutral-200">Reply</button>
+                </form>
+              </div>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderExploreView(container) {
+      const q = state.searchQuery.toLowerCase();
+      const filtered = q
+        ? state.posts.filter(p => p.content.toLowerCase().includes(q) || p.author.toLowerCase().includes(q) || (p.tags || []).some(t => t.toLowerCase().includes(q)))
+        : state.posts;
+
+      container.innerHTML = `
+        <div class="p-4 sm:p-5 space-y-5">
+          <div class="relative">
+            <svg class="w-4 h-4 text-muted absolute left-4 top-1/2 -translate-y-1/2" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+            <input type="text" value="${escapeHtml(state.searchQuery)}" oninput="handleGlobalSearch(this.value)" placeholder="Search posts, creators, #hashtags with Millo..." class="w-full bg-surface border border-hair rounded-full pl-11 pr-4 py-3 text-sm text-white placeholder:text-muted focus:outline-none focus:border-white/35" />
+          </div>
+          <div class="flex flex-wrap gap-2">
+            ${['#1MSocial', '#SignalOverNoise', '#FirebaseStudio', '#Design', '#Minimalism', '#Poll'].map(tag => `
+              <button onclick="handleGlobalSearch('${tag}')" class="text-xs px-3 py-1.5 rounded-full bg-surface border border-hair hover:bg-white hover:text-black transition-all">${tag}</button>
+            `).join('')}
+            ${state.searchQuery ? `<button onclick="handleGlobalSearch('')" class="text-xs px-3 py-1.5 rounded-full bg-white/10 text-white">Clear ×</button>` : ''}
+          </div>
+          <div class="divide-y divide-white/[0.08] border border-hair rounded-2xl overflow-hidden bg-surface/40">
+            ${filtered.length ? filtered.map(renderPostCard).join('') : `<p class="p-10 text-center text-sm text-muted">No results found for "${escapeHtml(state.searchQuery)}".</p>`}
+          </div>
+        </div>
+      `;
+    }
+
+    function renderReelsView(container) {
+      container.innerHTML = `
+        <div class="p-4 sm:p-6 space-y-6">
+          ${state.reels.map(r => `
+            <div class="relative rounded-3xl overflow-hidden border border-white/15 h-[520px] bg-gradient-to-b ${r.gradient} flex flex-col justify-between p-6 shadow-2xl">
+              <div class="flex items-center justify-between">
+                <span class="text-[10px] uppercase tracking-[0.18em] px-3 py-1 rounded-full bg-white/10 border border-white/15">1M Reel</span>
+                <span class="text-xs text-white/70">${r.handle}</span>
+              </div>
+              <div class="space-y-2 max-w-md">
+                <h2 class="text-2xl font-bold tracking-tight text-white">${r.title}</h2>
+                <p class="text-sm text-white/80 leading-relaxed">${r.desc}</p>
+              </div>
+              <div class="flex items-center justify-between pt-4 border-t border-white/10">
+                <div class="flex items-center gap-4 text-xs text-white/90">
+                  <button onclick="showToast('Liked reel!')" class="flex items-center gap-1.5 hover:scale-105 transition-transform">♥ ${r.likes}</button>
+                  <button onclick="showToast('Comments coming live via Firebase')" class="flex items-center gap-1.5">💬 ${r.comments}</button>
+                </div>
+                <button onclick="showToast('Reel link copied to clipboard')" class="px-4 py-1.5 rounded-full bg-white text-black text-xs font-semibold">Share</button>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderCirclesView(container) {
+      container.innerHTML = `
+        <div class="p-4 sm:p-5 space-y-4">
+          <div class="rounded-2xl bg-surface border border-hair p-5">
+            <h2 class="text-base font-semibold">Circles · High-Trust Communities</h2>
+            <p class="text-xs text-muted mt-1">Facebook Groups meets Discord — organized, signal-first rooms powered by 1M Enterprise.</p>
+          </div>
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            ${state.circles.map((c, idx) => `
+              <div class="rounded-2xl bg-surface border border-hair p-4 flex flex-col justify-between gap-4 hover:border-white/25 transition-colors">
+                <div>
+                  <span class="text-[10px] uppercase tracking-wider text-muted">${c.tag}</span>
+                  <h3 class="text-sm font-semibold text-white mt-1">${c.name}</h3>
+                  <p class="text-xs text-muted mt-1.5 leading-relaxed">${c.desc}</p>
+                </div>
+                <div class="flex items-center justify-between pt-3 border-t border-white/[0.06]">
+                  <span class="text-[11px] text-muted metric-count">${c.members} members</span>
+                  <button onclick="toggleCircle(${idx})" class="text-xs font-semibold px-3.5 py-1.5 rounded-full transition-all ${c.joined ? 'bg-white/10 text-white border border-hair' : 'bg-white text-black hover:bg-neutral-200'}">
+                    ${c.joined ? 'Joined' : 'Join Circle'}
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleCircle(idx) {
+      state.circles[idx].joined = !state.circles[idx].joined;
+      saveState();
+      renderActiveView();
+      showToast(state.circles[idx].joined ? `Joined ${state.circles[idx].name}` : `Left ${state.circles[idx].name}`);
+    }
+
+    function renderMessagesView(container) {
+      const chat = state.messages.find(m => m.id === state.activeChatId) || state.messages[0];
+      container.innerHTML = `
+        <div class="flex flex-col sm:flex-row h-[calc(100vh-140px)] min-h-[480px]">
+          <!-- Conversation List -->
+          <div class="sm:w-64 border-b sm:border-b-0 sm:border-r border-hair overflow-y-auto shrink-0">
+            ${state.messages.map(m => `
+              <button onclick="selectChat('${m.id}')" class="w-full p-3.5 flex items-center gap-3 text-left border-b border-white/[0.05] hover:bg-white/5 transition-colors ${m.id === chat.id ? 'bg-white/[0.06]' : ''}">
+                <div class="relative shrink-0">
+                  <img src="${m.avatar}" alt="${m.name}" class="w-9 h-9 rounded-full object-cover" />
+                  ${m.online ? `<span class="w-2.5 h-2.5 rounded-full bg-white border-2 border-obsidian absolute bottom-0 right-0"></span>` : ''}
+                </div>
+                <div class="min-w-0 flex-1">
+                  <p class="text-xs font-semibold text-white truncate">${m.name}</p>
+                  <p class="text-[11px] text-muted truncate">${m.history[m.history.length - 1]?.text || ''}</p>
+                </div>
+              </button>
+            `).join('')}
+          </div>
+          <!-- Active Thread -->
+          <div class="flex-1 flex flex-col min-w-0 bg-obsidian">
+            <div class="px-4 py-3 border-b border-hair flex items-center justify-between">
+              <div>
+                <p class="text-sm font-semibold">${chat.name}</p>
+                <p class="text-[11px] text-muted">${chat.online ? 'Active now · Encrypted' : 'Offline'}</p>
+              </div>
+              <span class="text-[10px] px-2.5 py-1 rounded-full bg-white/5 border border-hair text-muted">1M DM</span>
+            </div>
+            <div id="chat-scroll" class="flex-1 p-4 space-y-3 overflow-y-auto">
+              ${chat.history.map(msg => `
+                <div class="flex ${msg.from === 'me' ? 'justify-end' : 'justify-start'}">
+                  <div class="max-w-[80%] px-3.5 py-2.5 rounded-2xl text-xs leading-relaxed ${msg.from === 'me' ? 'bg-white text-black font-medium rounded-br-sm' : 'bg-surface border border-hair text-white rounded-bl-sm'}">
+                    <p>${escapeHtml(msg.text)}</p>
+                    <p class="text-[9px] mt-1 ${msg.from === 'me' ? 'text-black/60' : 'text-muted'}">${msg.time}</p>
+                  </div>
+                </div>
+              `).join('')}
+            </div>
+            <form onsubmit="sendDirectMessage(event, '${chat.id}')" class="p-3 border-t border-hair flex gap-2">
+              <input id="dm-input" type="text" placeholder="Message ${chat.name}..." class="flex-1 bg-surface border border-hair rounded-full px-4 py-2 text-xs text-white placeholder:text-muted focus:outline-none focus:border-white/30" />
+              <button type="submit" class="px-5 py-2 rounded-full bg-white text-black text-xs font-semibold hover:bg-neutral-200">Send</button>
+            </form>
+          </div>
+        </div>
+      `;
+      const scroller = document.getElementById('chat-scroll');
+      if (scroller) scroller.scrollTop = scroller.scrollHeight;
+    }
+
+    function selectChat(id) {
+      state.activeChatId = id;
+      const m = state.messages.find(x => x.id === id);
+      if (m) m.unread = 0;
+      saveState();
+      renderNavigation();
+      renderActiveView();
+    }
+
+    function sendDirectMessage(e, chatId) {
+      e.preventDefault();
+      const input = document.getElementById('dm-input');
+      const text = input.value.trim();
+      if (!text) return;
+      const chat = state.messages.find(x => x.id === chatId);
+      if (!chat) return;
+      chat.history.push({ from: 'me', text, time: 'Just now' });
+      saveState();
+      renderActiveView();
+    }
+
+    function renderNotificationsView(container) {
+      container.innerHTML = `
+        <div class="divide-y divide-white/[0.08]">
+          ${state.notifications.map(n => `
+            <div class="px-5 py-4 flex items-start gap-3.5 hover:bg-white/[0.02] transition-colors">
+              <div class="w-8 h-8 rounded-full bg-white/10 border border-hair flex items-center justify-center text-xs shrink-0">
+                ${n.type === 'tip' ? '$' : n.type === 'like' ? '♥' : n.type === 'note' ? '✓' : '★'}
+              </div>
+              <div class="flex-1 text-xs leading-relaxed">
+                <p class="text-white/90">${n.text}</p>
+                <p class="text-muted text-[11px] mt-0.5">${n.time}</p>
+              </div>
+            </div>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    function renderProfileView(container) {
+      const myPosts = state.posts.filter(p => p.handle === state.user.handle);
+      const savedPosts = state.posts.filter(p => p.bookmarked);
+      const likedPosts = state.posts.filter(p => p.liked);
+      const list = state.profileTab === 'saved' ? savedPosts : state.profileTab === 'likes' ? likedPosts : myPosts;
+
+      container.innerHTML = `
+        <div>
+          <!-- Banner -->
+          <div class="h-44 sm:h-52 w-full bg-surface relative overflow-hidden">
+            <img src="${state.user.banner}" alt="Banner" class="w-full h-full object-cover opacity-80" />
+          </div>
+          <!-- Info -->
+          <div class="px-5 pb-5 border-b border-hair">
+            <div class="flex items-end justify-between -mt-12 mb-3 relative z-10">
+              <img src="${state.user.avatar}" alt="${state.user.name}" class="w-24 h-24 rounded-full object-cover border-4 border-obsidian bg-surface" />
+              <button onclick="openEditProfileModal()" class="px-4 py-2 rounded-full bg-surface border border-white/20 text-xs font-semibold hover:bg-white hover:text-black transition-all">Edit Profile</button>
+            </div>
+            <h2 class="text-xl font-bold text-white">${state.user.name}</h2>
+            <p class="text-xs text-muted">${state.user.handle} · ${state.user.location} · ${state.user.website}</p>
+            <p class="text-sm text-white/90 mt-3 leading-relaxed">${escapeHtml(state.user.bio)}</p>
+
+            <div class="flex flex-wrap gap-5 mt-4 text-xs">
+              <div><span class="font-bold text-white">${formatNum(state.user.followers)}</span> <span class="text-muted">Followers</span></div>
+              <div><span class="font-bold text-white">${state.user.following}</span> <span class="text-muted">Following</span></div>
+              <div><span class="font-bold text-white">${state.user.impactScore}</span> <span class="text-muted">Impact Score</span></div>
+              <div><span class="font-bold text-white">${formatNum(state.user.credits)} Credits</span> <span class="text-muted">Creator Balance</span></div>
+            </div>
+          </div>
+          <!-- Tabs -->
+          <div class="flex border-b border-hair">
+            ${['posts', 'likes', 'saved'].map(t => `
+              <button onclick="state.profileTab='${t}'; renderActiveView();" class="flex-1 py-3 text-xs font-medium capitalize relative ${state.profileTab === t ? 'text-white' : 'text-muted hover:text-white'}">
+                ${t}
+                ${state.profileTab === t ? '<span class="absolute bottom-0 left-1/2 -translate-x-1/2 w-10 h-[2px] bg-white rounded-full"></span>' : ''}
+              </button>
+            `).join('')}
+          </div>
+          <div class="divide-y divide-white/[0.08]">
+            ${list.length ? list.map(renderPostCard).join('') : `<p class="p-12 text-center text-xs text-muted">Nothing here yet.</p>`}
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * INTERACTIVE POST ACTIONS
+     * =========================================================================
+     */
+    function submitQuickPost() {
+      const el = document.getElementById('quick-post-input');
+      const content = el.value.trim();
+      if (!content) return showToast('Write something first!');
+      createPost({ content });
+      el.value = '';
+    }
+
+    function createPost({ content, tags = [], media = '', poll = null }) {
+      const newPost = {
+        id: 'p_' + Date.now(),
+        author: state.user.name,
+        handle: state.user.handle,
+        avatar: state.user.avatar,
+        verified: true,
+        impactScore: state.user.impactScore,
+        time: 'Just now',
+        timestamp: Date.now(),
+        type: poll ? 'poll' : 'post',
+        audience: 'Public',
+        signal: true,
+        content,
+        tags,
+        media,
+        poll,
+        likes: 0,
+        reposts: 0,
+        tips: 0,
+        liked: false,
+        reposted: false,
+        bookmarked: false,
+        comments: [],
+      };
+      state.posts.unshift(newPost);
+      saveState();
+      renderActiveView();
+      showToast('Broadcast published live!');
+    }
+
+    function toggleLike(id, btn) {
+      const p = state.posts.find(x => x.id === id);
+      if (!p) return;
+      p.liked = !p.liked;
+      p.likes += p.liked ? 1 : -1;
+      saveState();
+      renderActiveView();
+      if (btn && p.liked) btn.classList.add('animate-heart');
+    }
+
+    function toggleRepost(id) {
+      const p = state.posts.find(x => x.id === id);
+      if (!p) return;
+      p.reposted = !p.reposted;
+      p.reposts += p.reposted ? 1 : -1;
+      saveState();
+      renderActiveView();
+      showToast(p.reposted ? 'Echoed to your followers' : 'Echo removed');
+    }
+
+    function toggleBookmark(id) {
+      const p = state.posts.find(x => x.id === id);
+      if (!p) return;
+      p.bookmarked = !p.bookmarked;
+      saveState();
+      renderActiveView();
+      showToast(p.bookmarked ? 'Saved to your Vault bookmarks' : 'Removed from bookmarks');
+    }
+
+    function toggleSummary(id) {
+      const el = document.getElementById('summary-' + id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function toggleComments(id) {
+      const el = document.getElementById('comments-' + id);
+      if (el) el.classList.toggle('hidden');
+    }
+
+    function addComment(e, id) {
+      e.preventDefault();
+      const input = document.getElementById('comment-input-' + id);
+      const text = input.value.trim();
+      if (!text) return;
+      const p = state.posts.find(x => x.id === id);
+      if (!p) return;
+      p.comments = p.comments || [];
+      p.comments.push({ id: 'c_' + Date.now(), author: state.user.name, handle: state.user.handle, text, time: 'Just now' });
+      saveState();
+      renderActiveView();
+      const box = document.getElementById('comments-' + id);
+      if (box) box.classList.remove('hidden');
+      showToast('Reply added');
+    }
+
+    function votePoll(postId, optId) {
+      const p = state.posts.find(x => x.id === postId);
+      if (!p || !p.poll || p.poll.votedId) return;
+      const opt = p.poll.options.find(o => o.id === optId);
+      if (opt) opt.votes += 1;
+      p.poll.votedId = optId;
+      saveState();
+      renderActiveView();
+      showToast('Vote recorded!');
+    }
+
+    function sharePost(id) {
+      const url = `${window.location.origin}${window.location.pathname}#post-${id}`;
+      const ta = document.createElement('textarea');
+      ta.value = url;
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast('Post link copied to clipboard');
+      } catch {
+        showToast('Link ready to share');
+      }
+      document.body.removeChild(ta);
+    }
+
+    /**
+     * =========================================================================
+     * MODALS: COMPOSER, TIP, EDIT PROFILE, FIREBASE SETTINGS
+     * =========================================================================
+     */
+    function openModal(html) {
+      const root = document.getElementById('modal-root');
+      const content = document.getElementById('modal-content');
+      content.innerHTML = html;
+      root.classList.remove('hidden');
+      root.classList.add('flex');
+      root.onclick = (e) => { if (e.target === root) closeModal(); };
+    }
+
+    function closeModal() {
+      const root = document.getElementById('modal-root');
+      root.classList.add('hidden');
+      root.classList.remove('flex');
+    }
+
+    function openComposerModal(mode = 'post') {
+      openModal(`
+        <div class="px-5 py-4 border-b border-hair flex items-center justify-between">
+          <h3 class="text-sm font-semibold">Create Broadcast</h3>
+          <button onclick="closeModal()" class="text-muted hover:text-white">✕</button>
+        </div>
+        <div class="p-5 space-y-4 overflow-y-auto">
+          <textarea id="modal-post-text" rows="4" placeholder="Share an idea, insight, or announcement..." class="w-full bg-surface border border-hair rounded-2xl p-4 text-sm text-white placeholder:text-muted focus:outline-none focus:border-white/30 resize-none"></textarea>
+          <input id="modal-post-tags" type="text" placeholder="Tags (comma separated, e.g. #1MSocial, #Tech)" class="w-full bg-surface border border-hair rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-muted focus:outline-none focus:border-white/30" />
+          <input id="modal-post-media" type="url" placeholder="Optional Image URL (https://...)" class="w-full bg-surface border border-hair rounded-xl px-4 py-2.5 text-xs text-white placeholder:text-muted focus:outline-none focus:border-white/30" />
+          <div class="flex justify-end gap-2 pt-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-full bg-white/5 text-xs text-muted hover:text-white">Cancel</button>
+            <button onclick="submitModalPost()" class="px-6 py-2 rounded-full bg-white text-black text-xs font-semibold hover:bg-neutral-200">Publish</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function submitModalPost() {
+      const content = document.getElementById('modal-post-text').value.trim();
+      if (!content) return showToast('Content cannot be empty');
+      const rawTags = document.getElementById('modal-post-tags').value;
+      const tags = rawTags ? rawTags.split(',').map(t => t.trim()).filter(Boolean).map(t => t.startsWith('#') ? t : '#' + t) : [];
+      const media = document.getElementById('modal-post-media').value.trim();
+      createPost({ content, tags, media });
+      closeModal();
+    }
+
+    function openTipModal(postId) {
+      openModal(`
+        <div class="px-5 py-4 border-b border-hair flex items-center justify-between">
+          <h3 class="text-sm font-semibold">Tip Creator · Value Exchange</h3>
+          <button onclick="closeModal()" class="text-muted hover:text-white">✕</button>
+        </div>
+        <div class="p-5 space-y-4">
+          <p class="text-xs text-muted">Support high-signal creators directly with 1M Credits. Your balance: <strong class="text-white">${formatNum(state.user.credits)} Credits</strong>.</p>
+          <div class="grid grid-cols-3 gap-3">
+            ${[10, 25, 100].map(amt => `
+              <button onclick="sendTip('${postId}', ${amt})" class="py-3 rounded-2xl bg-surface border border-hair hover:bg-white hover:text-black font-semibold text-sm transition-all">${amt} CR</button>
+            `).join('')}
+          </div>
+        </div>
+      `);
+    }
+
+    function sendTip(postId, amount) {
+      if (state.user.credits < amount) return showToast('Insufficient credits');
+      const p = state.posts.find(x => x.id === postId);
+      if (p) p.tips = (p.tips || 0) + amount;
+      state.user.credits -= amount;
+      saveState();
+      closeModal();
+      renderActiveView();
+      showToast(`Sent ${amount} Credits to ${p ? p.author : 'creator'}!`);
+    }
+
+    function openEditProfileModal() {
+      openModal(`
+        <div class="px-5 py-4 border-b border-hair flex items-center justify-between">
+          <h3 class="text-sm font-semibold">Edit Profile</h3>
+          <button onclick="closeModal()" class="text-muted hover:text-white">✕</button>
+        </div>
+        <div class="p-5 space-y-3">
+          <div>
+            <label class="text-[11px] text-muted">Display Name</label>
+            <input id="edit-name" value="${escapeHtml(state.user.name)}" class="w-full mt-1 bg-surface border border-hair rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-white/30" />
+          </div>
+          <div>
+            <label class="text-[11px] text-muted">Bio</label>
+            <textarea id="edit-bio" rows="3" class="w-full mt-1 bg-surface border border-hair rounded-xl px-3.5 py-2 text-xs text-white focus:outline-none focus:border-white/30">${escapeHtml(state.user.bio)}</textarea>
+          </div>
+          <div class="flex justify-end gap-2 pt-2">
+            <button onclick="closeModal()" class="px-4 py-2 rounded-full bg-white/5 text-xs text-muted">Cancel</button>
+            <button onclick="saveProfileEdits()" class="px-5 py-2 rounded-full bg-white text-black text-xs font-semibold">Save</button>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveProfileEdits() {
+      state.user.name = document.getElementById('edit-name').value.trim() || state.user.name;
+      state.user.bio = document.getElementById('edit-bio').value.trim();
+      saveState();
+      closeModal();
+      renderNavigation();
+      renderActiveView();
+      showToast('Profile updated');
+    }
+
+    function openSettingsModal() {
+      const cfg = getFirebaseConfig() || { apiKey: '', projectId: '', authDomain: '' };
+      openModal(`
+        <div class="px-5 py-4 border-b border-hair flex items-center justify-between">
+          <h3 class="text-sm font-semibold">Firebase Studio & Sync Settings</h3>
+          <button onclick="closeModal()" class="text-muted hover:text-white">✕</button>
+        </div>
+        <div class="p-5 space-y-4">
+          <p class="text-xs text-muted leading-relaxed">
+            Currently using instant <strong class="text-white">localStorage Sync</strong> so everything runs offline with zero setup. Paste your Google Firebase Studio (Spark plan) credentials below to prepare live Firestore synchronization:
+          </p>
+          <input id="fb-project-id" value="${escapeHtml(cfg.projectId)}" placeholder="projectId (e.g. onem-social-prod)" class="w-full bg-surface border border-hair rounded-xl px-3.5 py-2 text-xs text-white placeholder:text-muted focus:outline-none" />
+          <input id="fb-api-key" value="${escapeHtml(cfg.apiKey)}" placeholder="apiKey (AIza...)" class="w-full bg-surface border border-hair rounded-xl px-3.5 py-2 text-xs text-white placeholder:text-muted focus:outline-none" />
+          <div class="flex items-center justify-between pt-2">
+            <button onclick="resetDemoData()" class="text-xs text-muted hover:text-white underline">Reset Demo Data</button>
+            <div class="flex gap-2">
+              <button onclick="closeModal()" class="px-4 py-2 rounded-full bg-white/5 text-xs text-muted">Close</button>
+              <button onclick="saveFirebaseConfig()" class="px-5 py-2 rounded-full bg-white text-black text-xs font-semibold">Save Config</button>
+            </div>
+          </div>
+        </div>
+      `);
+    }
+
+    function saveFirebaseConfig() {
+      const projectId = document.getElementById('fb-project-id').value.trim();
+      const apiKey = document.getElementById('fb-api-key').value.trim();
+      localStorage.setItem(FIREBASE_CONFIG_KEY, JSON.stringify({ projectId, apiKey }));
+      initFirebaseHook();
+      closeModal();
+      showToast(projectId ? `Firebase config saved for ${projectId}` : 'Switched to Local Sync');
+    }
+
+    function resetDemoData() {
+      localStorage.removeItem(STORAGE_KEY);
+      state = JSON.parse(JSON.stringify(DEFAULT_STATE));
+      saveState();
+      closeModal();
+      renderNavigation();
+      renderSidebar();
+      renderActiveView();
+      showToast('Demo data restored');
+    }
+
+    function toggleSearchModal() {
+      switchView('explore');
+    }
+
+    /**
+     * =========================================================================
+     * STORY VIEWER
+     * =========================================================================
+     */
+    function openStoryViewer(idx) {
+      activeStoryIndex = idx;
+      const viewer = document.getElementById('story-viewer');
+      viewer.classList.remove('hidden');
+      viewer.classList.add('flex');
+      showStoryFrame();
+    }
+
+    function showStoryFrame() {
+      const s = state.stories[activeStoryIndex];
+      if (!s) return closeStoryViewer();
+      s.seen = true;
+      saveState();
+      document.getElementById('story-avatar').src = s.avatar;
+      document.getElementById('story-name').textContent = s.name;
+      document.getElementById('story-time').textContent = s.time;
+      document.getElementById('story-caption').textContent = s.caption;
+      document.getElementById('story-tag').textContent = s.tag || '';
+
+      document.getElementById('story-progress-container').innerHTML = state.stories.map((_, i) => `
+        <div class="h-1 flex-1 rounded-full bg-white/25 overflow-hidden">
+          <div class="h-full bg-white transition-all duration-[4500ms] ease-linear" style="width:${i < activeStoryIndex ? '100%' : (i === activeStoryIndex ? '100%' : '0%')}"></div>
+        </div>
+      `).join('');
+
+      clearTimeout(storyTimer);
+      storyTimer = setTimeout(nextStory, 4500);
+    }
+
+    function nextStory() {
+      if (activeStoryIndex < state.stories.length - 1) {
+        activeStoryIndex++;
+        showStoryFrame();
+      } else {
+        closeStoryViewer();
+      }
+    }
+
+    function prevStory() {
+      if (activeStoryIndex > 0) {
+        activeStoryIndex--;
+        showStoryFrame();
+      }
+    }
+
+    function closeStoryViewer() {
+      clearTimeout(storyTimer);
+      const viewer = document.getElementById('story-viewer');
+      viewer.classList.add('hidden');
+      viewer.classList.remove('flex');
+      if (state.activeView === 'home') renderActiveView();
+    }
+
+    function sendStoryReply(e) {
+      e.preventDefault();
+      const input = document.getElementById('story-reply-input');
+      if (!input.value.trim()) return;
+      input.value = '';
+      showToast('Reply sent to creator!');
+    }
+
+    /**
+     * =========================================================================
+     * HELPERS & BOOTSTRAP
+     * =========================================================================
+     */
+    function showToast(message) {
+      const container = document.getElementById('toast-container');
+      const el = document.createElement('div');
+      el.className = 'px-4 py-2.5 rounded-full bg-white text-black text-xs font-semibold shadow-2xl animate-modal pointer-events-auto';
+      el.textContent = message;
+      container.appendChild(el);
+      setTimeout(() => {
+        el.style.opacity = '0';
+        el.style.transition = 'opacity 0.25s ease';
+        setTimeout(() => el.remove(), 260);
+      }, 2600);
+    }
+
+    function formatNum(n) {
+      if (n >= 1000000) return (n / 1000000).toFixed(1) + 'M';
+      if (n >= 1000) return (n / 1000).toFixed(1) + 'K';
+      return String(n);
+    }
+
+    function escapeHtml(str) {
+      return String(str || '').replace(/[&<>"']/g, m => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[m]));
+    }
+
+    // Boot
+    window.addEventListener('DOMContentLoaded', () => {
+      initFirebaseHook();
+      renderNavigation();
+      renderSidebar();
+      renderActiveView();
+    });
+  </script>
+</body>
+</html>
